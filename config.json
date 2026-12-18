@@ -1,1 +1,129 @@
-
+{
+  "paths": {
+    "template_xlsm": "C:\\path\\to\\Unsubmitted Timecard_Template.xlsm",
+    "output_dir": "./output",
+    "log_csv": "./logs/run_log.csv",
+    "headcount_report": "",
+    "seven_g_report": ""
+  },
+  "excel": {
+    "visible": false,
+    "display_alerts": false,
+    "click_control_refresh_button": true,
+    "control_refresh_macro": "",
+    "slicer_cache_name": "",
+    "slicer_shape_name": "",
+    "sheets": {
+      "control": "Control",
+      "incomplete_hours": "Incomplete Hours",
+      "email_id": "Email ID",
+      "unsubmitted": "Unsubmitted Timecard",
+      "radar_load_date": "RADAR Load Date",
+      "automation_log": "Automation_Log"
+    },
+    "radar_load_cell": "A2",
+    "sheets_to_hide_on_export": [
+      "Control",
+      "RADAR Load Date",
+      "Email ID",
+      "Automation_Log"
+    ],
+    "bitmap_range_override": "",
+    "copy_picture_appearance": 1,
+    "copy_picture_format": 2,
+    "apply_borders_to_incomplete": true,
+    "break_links_on_export": false
+  },
+  "reconciliation": {
+    "enabled": true,
+    "tolerance": 0.01,
+    "incomplete_hours_column": "Grand Total",
+    "unsubmitted_hours_column": "missing_hours",
+    "header_scan_rows": 15,
+    "stop_on_mismatch": true
+  },
+  "recipients": {
+    "email_sheet_to_column": "employee_email",
+    "email_sheet_cc_column": "manager_email",
+    "fallback_to_column_names": ["resource_email", "worker_email", "email"],
+    "fallback_cc_column_names": ["manager_mail", "mgr_email", "cc_email"],
+    "use_names_for_variants_to_cc": true
+  },
+  "naming": {
+    "filename_pattern": "Unsubmitted Timecards_{date_ordinal}_{segment}.xlsm",
+    "subject_pattern": "Unsubmitted Timecards - {segment} ({date_display})",
+    "date_formats_to_try": ["%d-%m-%Y", "%Y-%m-%d", "%d/%m/%Y", "%m/%d/%Y"]
+  },
+  "outlook": {
+    "create_draft_only": true,
+    "attach_exported_workbook": true,
+    "paste_delay_seconds": 0.4,
+    "write_automation_log_sheet": true
+  },
+  "flows": {
+    "tier_3": {
+      "enabled": true,
+      "segment_default": "CTP Services",
+      "delivery_leaders": [
+        {
+          "name": "Carolina Carrasco",
+          "segment": "CTP Services",
+          "filename_pattern": "Unsubmitted Timecards_{date_ordinal}_{segment}.xlsm"
+        },
+        {
+          "name": "Mark Crabtree",
+          "segment": "CTP Tech",
+          "filename_pattern": "Unsubmitted Timecard_{date_ordinal}_{segment}.xlsm"
+        },
+        {
+          "name": "Nino Davi",
+          "segment": "Safety Tech",
+          "filename_pattern": "Unsubmitted Timecard_{date_ordinal}_{segment}.xlsm"
+        }
+      ]
+    },
+    "variants": [
+      {
+        "name": "DOS",
+        "enabled": false,
+        "segment": "DOS",
+        "product_filter": ["DOS"],
+        "seven_g_filter": ["#N/A"],
+        "tier_3_filter": [],
+        "exclude_products": [],
+        "hide_columns_on_unsubmitted": ["product", "7G resource"],
+        "copy_to_new_workbook": false,
+        "break_links": false
+      },
+      {
+        "name": "ETMF",
+        "enabled": false,
+        "segment": "ETMF",
+        "product_filter": ["ETMF"],
+        "seven_g_filter": ["#N/A"],
+        "tier_3_filter": [],
+        "exclude_products": [],
+        "hide_columns_on_unsubmitted": ["product", "7G resource"],
+        "copy_to_new_workbook": false,
+        "break_links": false
+      },
+      {
+        "name": "Multi_DL_Unmapped",
+        "enabled": false,
+        "segment": "Multi_DL_Unmapped",
+        "product_filter": [],
+        "seven_g_filter": [],
+        "exclude_products": ["ETMF", "DQS", "Onekey", "#N/A"],
+        "tier_3_filter": [
+          "Kumar Babu",
+          "Jon Thomas",
+          "Piotr Kolodziejczyk",
+          "Sureshbabu"
+        ],
+        "hide_columns_on_unsubmitted": ["product", "7G resource"],
+        "copy_to_new_workbook": true,
+        "break_links": true
+      }
+    ]
+  }
+  }
